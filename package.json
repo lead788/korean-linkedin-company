@@ -1,6 +1,6 @@
 {
   "name": "korean-linkedin-company",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "링크드인 회사 정보와 채용공고를 조회하는 Node.js 라이브러리(링크드인과 제휴 관계 아님) | Look up LinkedIn company pages and job postings. Not affiliated with LinkedIn.",
   "keywords": [
     "korean",
