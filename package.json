@@ -1,0 +1,51 @@
+{
+  "name": "korean-linkedin-company",
+  "version": "1.0.0",
+  "description": "링크드인 회사 정보와 채용공고를 조회하는 Node.js 라이브러리(링크드인과 제휴 관계 아님) | Look up LinkedIn company pages and job postings. Not affiliated with LinkedIn.",
+  "keywords": [
+    "korean",
+    "korea",
+    "linkedin",
+    "company-lookup",
+    "job-posting",
+    "링크드인",
+    "링크드인회사",
+    "채용공고조회",
+    "회사정보",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/linkedin_company?utm_source=npm&utm_medium=lib&utm_campaign=korean-linkedin-company",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-linkedin-company.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-linkedin-company/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
