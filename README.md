@@ -2,15 +2,44 @@
 
 [![npm](https://img.shields.io/npm/v/korean-linkedin-company.svg)](https://www.npmjs.com/package/korean-linkedin-company) [![license](https://img.shields.io/npm/l/korean-linkedin-company.svg)](LICENSE)
 
-**링크드인 회사 정보와 채용공고를 조회하는 Node.js 라이브러리(링크드인과 제휴 관계 아님).** Look up LinkedIn company pages and job postings. Not affiliated with LinkedIn.
+**링크드인 회사 정보와 채용공고를 조회하는 Node.js 라이브러리(링크드인과 제휴 관계 아님).**
+
+**Look up LinkedIn company pages and job postings. Not affiliated with LinkedIn.**
 
 의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
 
-[에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [인증키 발급](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [개발가이드](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [전체 API](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
+Zero dependencies · Node.js 18+ · TypeScript types included · ESM and CommonJS
+
+[에이픽 사이트 Site](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [인증키 발급 Get a key](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [개발가이드 Guide](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [REST 연동 가이드 REST guide](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [전체 API All APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
 
 > 이 기능은 [에이픽(APICK)](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)의 일부입니다. **인증키 하나로 계좌·신분증·사업자·등기·차량·부동산·택배·OCR·AI 생성까지 에이픽의 모든 API를 그대로 쓸 수 있습니다.**
+>
+> This is one feature of [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company). **One API key gives you every APICK API — account and ID checks, business and corporate data, registry, vehicles, real estate, parcel tracking, OCR and AI generation.**
 
-## 30초 시작
+## 개요 / Overview
+
+`korean-linkedin-company`는 에이픽(APICK) REST API 중 **링크드인 회사·채용공고 조회** 기능을 Node.js 에서 바로 호출하도록 감싼 의존성 없는 클라이언트입니다. 링크드인 회사 정보와 채용공고를 조회하는 Node.js 라이브러리(링크드인과 제휴 관계 아님).
+
+- 제공 함수 2개: `getLinkedinCompany()`, `getLinkedinJob()`.
+- 대표 함수 `getLinkedinCompany()` — 링크드인 회사 조회 (필수 입력: `url`).
+- 요청과 응답은 JSON 입니다. 인증키는 `APICK_API_KEY` 환경변수 또는 `{ apiKey }` 옵션으로 넘깁니다.
+- 요금이 차감되지 않는 `{ test: true }` 체험 호출과, 요금 없는 오류 응답을 제공합니다.
+
+`korean-linkedin-company` is a zero-dependency Node.js client for the **LinkedIn company and job posting lookup** feature of the APICK REST API. Look up LinkedIn company pages and job postings. Not affiliated with LinkedIn.
+
+- 2 functions: `getLinkedinCompany()`, `getLinkedinJob()`.
+- Main function `getLinkedinCompany()` — LinkedIn company lookup (required input: `url`).
+- Requests and responses are JSON. Pass the API key with the `APICK_API_KEY` environment variable or the `{ apiKey }` option.
+- A free `{ test: true }` mode returns a fixed sample response without charging points; error responses are never charged.
+
+| 함수 Function | 하는 일 | What it does | 요금 Price |
+| --- | --- | --- | --- |
+| `getLinkedinCompany()` | 링크드인 회사 조회 | LinkedIn company lookup | 30P |
+| `getLinkedinJob()` | 링크드인 채용공고 조회 | LinkedIn job posting lookup | 30P |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. / Points are charged per successful call; error responses are free. 자세한 단가는 [개발가이드](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에 있습니다. / Full pricing is in the [developer guide](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company).
+
+## 30초 시작 / Quick start
 
 ```bash
 npm install korean-linkedin-company
@@ -20,15 +49,16 @@ npm install korean-linkedin-company
 const { getLinkedinCompany } = require('korean-linkedin-company');
 
 // 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+// Pass the API key via the APICK_API_KEY environment variable or the { apiKey } option.
 const result = await getLinkedinCompany({ url: 'sample-url' });
 console.log(result.data);
 ```
 
-## 에이픽 인증키 발급받기
+## 에이픽 인증키 발급받기 / Get an APICK API key
 
-1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다.
-2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)의 내 정보에서 API 인증키를 발급받아 복사합니다.
-3. 터미널에서 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다.
+1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다. / Sign up at [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company). No approval or contract is needed, and free points are granted on sign-up.
+2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)의 내 정보에서 API 인증키를 발급받아 복사합니다. / After logging in, copy your API key from [My page](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company).
+3. 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다. / Store it in an environment variable instead of hard-coding it.
 
 ```bash
 # macOS / Linux
@@ -38,22 +68,25 @@ export APICK_API_KEY=YOUR_API_KEY
 $env:APICK_API_KEY = "YOUR_API_KEY"
 ```
 
-같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. 시작 방법은 [시작하기 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에서 자세히 볼 수 있습니다.
+같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. / The same key works for every APICK API. [시작하기 가이드 Getting started](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
 
-## 먼저 요금 없이 체험하기
+## 먼저 요금 없이 체험하기 / Try it for free first
 
-1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
-2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+`{ test: true }` 옵션(또는 REST 주소 끝의 `/test`)을 주면 포인트가 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다. / With `{ test: true }` (or `/test` at the end of a REST path) you get a fixed sample response and no points are charged. The values are format examples, not real lookup results.
 
 ```js
 await getLinkedinCompany({ url: 'sample-url' }, { test: true });
 ```
 
-## REST API 로 직접 호출하기 (RESTful 연동 가이드)
+```bash
+node -e "require('korean-linkedin-company').getLinkedinCompany({'url':'sample-url'}, { test: true }).then(console.log)"
+```
 
-라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app` 이고, 인증은 `Authorization: Bearer <인증키>` 헤더로 합니다. 주소 끝에 `/test` 를 붙이면 요금 없이 응답 형식을 확인할 수 있습니다.
+## REST API 로 직접 호출하기 / Call the REST API directly
 
-**링크드인 회사 조회** — 요금 없이 먼저 확인(`/test`):
+라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app`, 인증은 `Authorization: Bearer <인증키>` 헤더입니다. / You can call it from any language over HTTP. Base URL `https://apick.app`, authentication via the `Authorization: Bearer <API key>` header.
+
+**링크드인 회사 조회 / LinkedIn company lookup** — 요금 없이 먼저 확인(`/test`) / free check first (`/test`):
 
 ```bash
 curl -X POST https://apick.app/rest/linkedin_company/test \
@@ -62,7 +95,7 @@ curl -X POST https://apick.app/rest/linkedin_company/test \
   -d '{"url":"sample-url"}'
 ```
 
-실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다:
+실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다. / For a real call, drop `/test` from the URL:
 
 ```bash
 curl -X POST https://apick.app/rest/linkedin_company \
@@ -71,74 +104,218 @@ curl -X POST https://apick.app/rest/linkedin_company \
   -d '{"url":"sample-url"}'
 ```
 
-- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다.
-- 모든 입력값·응답 예시·오류 코드는 [링크드인 회사 조회 개발가이드](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에 있습니다.
+- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다. / Success returns JSON (or a PDF file); errors return an HTTP status and `error` details, and are not charged.
+- 모든 입력값·응답 예시·오류 코드는 [링크드인 회사 조회 개발가이드](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)에 있습니다. / Every input, response example and error code is in the [developer guide](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company).
 
-## 라이브러리로 바로 호출하기
+## 사용법 / Usage
 
-먼저 `npm install korean-linkedin-company` 를 한 뒤 한 줄로 응답을 확인해 볼 수 있습니다(Node.js 18+).
+함수마다 호출 방법, 입력값(한국어·영어 설명), 응답 샘플, 응답 필드, 오류를 정리했습니다. / For each function: how to call it, inputs (Korean and English descriptions), a sample response, response fields and errors.
 
-```bash
-node -e "require('korean-linkedin-company').getLinkedinCompany({'url':'sample-url'}, { test: true }).then(console.log)"
-```
+### `getLinkedinCompany(input, options?)` — 링크드인 회사 조회 / LinkedIn company lookup
 
-코드에서는 인증키를 환경변수(`APICK_API_KEY`)로 두면 옵션 없이 바로 호출됩니다.
+- **하는 일 / Purpose**: 링크드인 회사 조회 / LinkedIn company lookup. REST `POST /rest/linkedin_company`, 30P / 30 P.
+- **필수 입력 / Required input**: `url`.
+
+호출 예 / Example call:
 
 ```js
 const { getLinkedinCompany } = require('korean-linkedin-company');
-
 const result = await getLinkedinCompany({ url: 'sample-url' });
 console.log(result);
 ```
 
-## 제공 함수
+**입력값 / Parameters**
 
-| 함수 | 설명 | 판매가 |
-| --- | --- | --- |
-| `getLinkedinCompany()` | 링크드인 회사 조회 | 40P |
-| `getLinkedinJob()` | 링크드인 채용공고 조회 | 40P |
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `url` | string | 필수 / Required | 링크드인 회사 주소 (예: https://www.linkedin.com/company/{아이디}) | LinkedIn company URL (e.g., https://www.linkedin.com/company/{id}) |
 
-요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-### `getLinkedinCompany(input, options?)` — 링크드인 회사 조회
+```json
+{
+  "data": {
+    "company_id": "microsoft",
+    "name": "Microsoft",
+    "about": "회사 페이지에 적힌 소개글이 그대로 옵니다.",
+    "description": "",
+    "slogan": "",
+    "website": "https://news.microsoft.com/",
+    "industries": "Software Development",
+    "company_size": "10,001+ employees",
+    "organization_type": "Public Company",
+    "founded": 1975,
+    "followers": 25000000,
+    "employees_on_linkedin": 230000,
+    "headquarters": "Redmond, Washington",
+    "locations": [
+      "Redmond, Washington, US"
+    ],
+    "specialties": "Business Software, Developer Tools, Cloud Computing",
+    "logo": "https://media.licdn.com/sample/logo.png",
+    "image": "",
+    "url": "https://www.linkedin.com/company/microsoft",
+    "funding": null,
+    "updates": [
+      {
+        "title": "Microsoft",
+        "link": "https://www.linkedin.com/posts/sample",
+        "date": "1w",
+        "text": "새 소식 본문 일부"
+      }
+    ],
+    "success": 1
+  },
+  "api": {
+    "success": true,
+    "cost": 30,
+    "ms": 6200,
+    "pl_id": 1595635
+  }
+}
+```
 
-| 파라미터 | 타입 | 필수 | 설명 |
+**응답 필드 / Response fields** (주요 항목 / main fields)
+
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `url` | string | 필수 | 링크드인 회사 주소 (예: https://www.linkedin.com/company/{아이디}) |
+| `data.company_id` | string | 회사 아이디입니다. | Company ID. |
+| `data.name` | string | 회사명입니다. | Company name. |
+| `data.about` | string | 회사 소개입니다. 최대 5,000자입니다. | Company description. Up to 5,000 characters. |
+| `data.description` | string | 짧은 설명입니다. 최대 3,000자이며 없으면 빈 문자열입니다. | Short description. Up to 3,000 characters; empty string if none. |
+| `data.slogan` | string | 회사 슬로건입니다. 없으면 빈 문자열입니다. | Company slogan. Empty string if none. |
+| `data.website` | string | 홈페이지 주소 표기입니다. 없으면 빈 문자열입니다. | Website address as displayed. Empty string if none. |
+| `data.industries` | string | 업종입니다. | Business sector. |
+| `data.company_size` | string | 규모 구간 표기입니다. 예: 10,001+ employees | Size range label. e.g. 10,001+ employees |
+| `data.organization_type` | string | 조직 형태입니다. 예: Public Company | Organization type. e.g. Public Company |
+| `data.founded` | integer | 설립 연도입니다. 공개되지 않으면 null입니다. | Year founded. null if not public. |
+| `data.followers` | integer | 팔로워 수입니다. 공개되지 않으면 null입니다. | Number of followers. null if not public. |
+| `data.employees_on_linkedin` | integer | 링크드인에 등록된 임직원 수입니다. 공개되지 않으면 null입니다. | Number of employees registered on LinkedIn. null if not public. |
+| `data.headquarters` | string | 본사 위치입니다. | Headquarters location. |
+| `data.locations[]` | array | 지사·사무소 위치 문자열 목록입니다. 최대 10개입니다. | List of branch and office location strings. Up to 10. |
+| `data.specialties` | string | 전문 분야를 한 문자열로 이은 값입니다. | Specialties joined into a single string. |
+| `data.logo` | string | 로고 이미지 주소입니다. 없으면 빈 문자열입니다. | Logo image URL. Empty string if none. |
+| `data.image` | string | 대표(배경) 이미지 주소입니다. 없으면 빈 문자열입니다. | Cover (background) image URL. Empty string if none. |
+| `data.url` | string | 회사 페이지 주소입니다. | Company page URL. |
+| `data.funding` | object | 투자 유치 정보입니다. 없으면 null입니다. 하위 항목 구성은 회사마다 다를 수 있으니 키가 있는지 확인한 뒤 읽으세요. | Funding information. null if none. The sub-item structure may differ by company, so check that a key exists before reading it. |
+| `data.updates[]` | array | 최근 소식입니다. 최대 10개입니다. | Recent updates. Up to 10. |
+| `data.updates[].title` | string | 소식 제목입니다. | Update title. |
+| `data.updates[].link` | string | 소식 주소입니다. 없으면 빈 문자열입니다. | Update URL. Empty string if none. |
+| `data.updates[].date` | string | 게시 시기 표기입니다. 형식이 정해져 있지 않습니다. | Posting time label. The format is not fixed. |
+| `data.updates[].text` | string | 본문 일부입니다. 최대 1,000자입니다. | Part of the body text. Up to 1,000 characters. |
 
-### `getLinkedinJob(input, options?)` — 링크드인 채용공고 조회
+### `getLinkedinJob(input, options?)` — 링크드인 채용공고 조회 / LinkedIn job posting lookup
 
-| 파라미터 | 타입 | 필수 | 설명 |
+- **하는 일 / Purpose**: 링크드인 채용공고 조회 / LinkedIn job posting lookup. REST `POST /rest/linkedin_job`, 30P / 30 P.
+- **필수 입력 / Required input**: `url`.
+
+호출 예 / Example call:
+
+```js
+const { getLinkedinJob } = require('korean-linkedin-company');
+const result = await getLinkedinJob({ url: 'sample-url' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `url` | string | 필수 / Required | 링크드인 채용공고 주소 (예: https://www.linkedin.com/jobs/view/{번호}) | LinkedIn job posting URL (e.g., https://www.linkedin.com/jobs/view/{number}) |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
+
+```json
+{
+  "data": {
+    "job_posting_id": "4445916652",
+    "title": "AI Engineer",
+    "company_name": "Example Corp",
+    "company_id": "105355907",
+    "company_url": "https://kr.linkedin.com/company/example-corp",
+    "company_logo": "https://media.licdn.com/sample/logo.png",
+    "location": "Seoul, South Korea",
+    "employment_type": "Full-time",
+    "seniority_level": "Not Applicable",
+    "industries": "Financial Services",
+    "summary": "AI 엔지니어(경력)를 모집합니다.",
+    "description_html": "<p>AI 엔지니어(경력)를 모집합니다.</p>",
+    "posted_time": "2 months ago",
+    "posted_date": "2026-08-13T08:00:00.965Z",
+    "applicants": null,
+    "apply_link": "",
+    "is_easy_apply": false,
+    "base_salary": null,
+    "salary_standards": "",
+    "url": "https://www.linkedin.com/jobs/view/4445916652",
+    "success": 1
+  },
+  "api": {
+    "success": true,
+    "cost": 30,
+    "ms": 4260,
+    "pl_id": 1595635
+  }
+}
+```
+
+**응답 필드 / Response fields** (주요 항목 / main fields)
+
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `url` | string | 필수 | 링크드인 채용공고 주소 (예: https://www.linkedin.com/jobs/view/{번호}) |
+| `data.job_posting_id` | string | 공고 번호입니다. | Job posting number. |
+| `data.title` | string | 직무명입니다. | Job title. |
+| `data.company_name` | string | 회사명입니다. | Company name. |
+| `data.company_id` | string | 회사 식별 번호입니다. 없으면 빈 문자열입니다. | Company identification number. Empty string if none. |
+| `data.company_url` | string | 회사 페이지 주소입니다. 링크드인 회사 조회의 url에 그대로 넣을 수 있습니다. | Company page URL. It can be put as-is into url of the LinkedIn company lookup. |
+| `data.company_logo` | string | 회사 로고 주소입니다. 없으면 빈 문자열입니다. | Company logo URL. Empty string if none. |
+| `data.location` | string | 근무지입니다. | Work location. |
+| `data.employment_type` | string | 고용 형태입니다. 예: Full-time | Employment type. e.g. Full-time |
+| `data.seniority_level` | string | 경력 수준입니다. 예: Mid-Senior level | Experience level. e.g. Mid-Senior level |
+| `data.industries` | string | 산업입니다. | Industry. |
+| `data.summary` | string | 공고 본문 텍스트입니다. 최대 5,000자입니다. | Plain-text job posting body. Up to 5,000 characters. |
+| `data.description_html` | string | 서식이 있는 공고 본문(HTML)입니다. 최대 30,000자입니다. 화면에 넣기 전에 반드시 정화(sanitize)하세요. | Formatted job posting body (HTML). Up to 30,000 characters. Be sure to sanitize it before putting it on screen. |
+| `data.posted_time` | string | 게시 시점 표기입니다. 예: 2 months ago | Posting time label. e.g. 2 months ago |
+| `data.posted_date` | string | 게시 시각(ISO 8601)입니다. 없으면 빈 문자열입니다. 정렬·필터에는 이 값을 쓰세요. | Posting time (ISO 8601). Empty string if none. Use this value for sorting and filtering. |
+| `data.applicants` | integer | 지원자 수입니다. 공개되지 않으면 null입니다. | Number of applicants. null if not public. |
+| `data.apply_link` | string | 외부 지원 페이지 주소입니다. 없으면 빈 문자열입니다. | External application page URL. Empty string if none. |
+| `data.is_easy_apply` | boolean | 링크드인 안에서 바로 지원하는 공고면 true입니다. | true if it is a posting you can apply to directly within LinkedIn. |
+| `data.base_salary` | object | 급여 정보입니다. 없으면 null입니다. 하위 항목 구성은 공고마다 다를 수 있으니 키가 있는지 확인한 뒤 읽으세요. | Salary information. null if none. The sub-item structure may differ by posting, so check that a key exists before reading it. |
+| `data.salary_standards` | string | 급여 기준 표기입니다. 없으면 빈 문자열입니다. | Salary basis label. Empty string if none. |
+| `data.url` | string | 공고 주소입니다. | Job posting URL. |
+| `data.success` | integer | 성공이면 1입니다. | 1 on success. |
+| `api.cost` | integer | 차감된 포인트입니다. 실패하면 0입니다. | Points charged. 0 on failure. |
+| `api.ms` | integer | 처리 시간(밀리초)입니다. | Processing time (milliseconds). |
+| `api.pl_id` | integer | 결제 기록 번호입니다. 성공한 응답에만 옵니다. | Payment record number. Only present in successful responses. |
 
-## 옵션
+## 옵션 / Options
 
 ```js
 { apiKey, test, baseUrl, timeoutMs }
 ```
 
-- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
-- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
-- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다. / Falls back to the `APICK_API_KEY` environment variable.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다. / `true` uses the free fixed-response test mode.
+- `baseUrl`, `timeoutMs` — 주소와 제한 시간(밀리초)을 바꿉니다. / Override the base URL and the timeout in milliseconds.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다. / Failures throw `ApickError` (`status`, `code`, `message`, `response`).
 
-## AI 에이전트로 쓰기
+## AI 에이전트로 쓰기 / Use from AI agents
 
-Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다. / MCP clients such as Claude or Cursor can use APICK tools directly through [`apick-mcp`](https://www.npmjs.com/package/apick-mcp).
 
-## 에이픽 하나로 모든 API
+## 에이픽 하나로 모든 API / One key, every API
 
-이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다.
+이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다. / This package is one of many APICK APIs. Adding another feature needs no new contract, review or integration style.
 
-- **가입 한 번으로 시작** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다.
-- **필요한 기능을 그때그때 추가** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 모두 같은 인증키와 같은 요청 형식입니다.
-- **쓴 만큼만, 가격은 모두 공개** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다.
-- **체험부터 무료로** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다.
-- **개발자도, 비개발자도** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다.
+- **가입 한 번으로 시작 / Start with one sign-up** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다. / No approval or contract.
+- **필요한 기능을 그때그때 추가 / Add features as you need** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 같은 인증키와 같은 요청 형식입니다. / Account and identity checks, business data, registry, vehicles, real estate, parcels, addresses, document OCR and voice/image/video generation share one key and one request style.
+- **쓴 만큼만, 가격은 모두 공개 / Pay for what you use** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다. / No monthly fee; per-call prices are public and only successful requests are charged.
+- **체험부터 무료로 / Free to try** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다. / `test: true` shows the response format at no cost.
+- **개발자도, 비개발자도 / For developers and non-developers** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다. / Connect through REST, npm or MCP at the same price, or use many tasks on the website without coding.
 
-[에이픽에서 전체 API 보기](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [다른 기능별 패키지 모음](https://github.com/lead788/awesome-korean-api)
+[에이픽에서 전체 API 보기 / Browse all APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company) · [다른 기능별 패키지 모음 / More packages](https://github.com/lead788/awesome-korean-api)
 
-## 에이픽이 지원하는 전체 상품 (363개)
+## 에이픽이 지원하는 전체 상품 (369개)
 
 에이픽의 모든 상품은 **같은 인증키 하나**로 쓸 수 있습니다. 상품마다 이용 방법은 세 가지입니다.
 
@@ -148,7 +325,7 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 통합 SDK [`apick-api`](https://www.npmjs.com/package/apick-api) · AI 도구 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) | 별도 패키지가 없는 상품을 포함해 **모든 상품**을 쓸 수 있습니다. 코드에서는 `apick-api`, Claude·Cursor 같은 AI 에이전트에서는 `apick-mcp` 를 쓰세요. |
 | REST API | 어떤 언어에서든 HTTP 로 **모든 상품**을 호출합니다. [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=readme&utm_campaign=korean-linkedin-company)와 [전체 상품 목록](https://apick.app/all_products_list?utm_source=github&utm_medium=readme&utm_campaign=korean-linkedin-company)에서 입력값과 응답을 확인하세요. |
 
-기능별 패키지 113종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
+기능별 패키지 112종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
 
 <details>
 <summary><b>계좌·본인 확인 (26개)</b></summary>
@@ -165,13 +342,13 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 </details>
 
 <details>
-<summary><b>사업자·기업·입찰 (63개)</b></summary>
+<summary><b>사업자·기업·입찰 (69개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 입찰·조달 | [`korean-bid-notice`](https://www.npmjs.com/package/korean-bid-notice) — 입찰 기회 분석, 낙찰 경쟁 분석<br>[`korean-debarred-company`](https://www.npmjs.com/package/korean-debarred-company) — 부정당제재 업체 조회 | - |
 | 기업·공시 | [`korean-corp-disclosure`](https://www.npmjs.com/package/korean-corp-disclosure) — 공시 이벤트 분석, 기업 스냅샷, 재무 건전성 분석<br>[`korean-corp-finance`](https://www.npmjs.com/package/korean-corp-finance) — 기업 재무정보 | - |
-| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | - |
+| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | 법원 경매 주소 역조회 · 법원 경매 예상 낙찰가 · 법원 경매 지역·용도 통계 · 법원 경매 시세 비교 · 법원 경매 권리관계 요약 · 법원 경매 종합 보고서 |
 | 정보 조회 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 부동산 실거래가 조회 | - |
 | 사업자 | [`korean-biz-detail`](https://www.npmjs.com/package/korean-biz-detail) — 사업자 정보 조회<br>[`korean-biz-search`](https://www.npmjs.com/package/korean-biz-search) — 사업자 통합 검색<br>[`korean-business-search-pro`](https://www.npmjs.com/package/korean-business-search-pro) — 사업자 통합 검색 Pro, 기업 재무·상장사 검색, 벤처기업·투자유치 기업 검색, 공공 입찰 참여 기업 검색, 사업자 통계·시장 분석 API<br>[`korean-business-leads`](https://www.npmjs.com/package/korean-business-leads) — 마케팅 채널 사업자 검색, 휴대폰 번호 보유 사업자 검색, 이메일 보유 사업자 검색<br>[`korean-online-seller-search`](https://www.npmjs.com/package/korean-online-seller-search) — 온라인 셀러·쇼핑몰 사업자 검색<br>[`korean-new-closed-business`](https://www.npmjs.com/package/korean-new-closed-business) — 신설 사업자·법인 검색, 휴·폐업 변동 사업자 검색<br>[`korean-industry-business-search`](https://www.npmjs.com/package/korean-industry-business-search) — 외식·요식업 사업자 검색, 카페·디저트 사업자 검색, 병원·약국·의료기관 검색, 뷰티·미용·헬스 사업자 검색, 교육·학원·교습소 검색, 전국 등록공장·제조업 검색, IT·소프트웨어·스타트업 검색, 건설·건축·인테리어 사업자 검색, 부동산·공인중개사 검색<br>[`korean-business-by-area`](https://www.npmjs.com/package/korean-business-by-area) — 지역별 사업자 검색, 위치 반경 기반 사업자 검색, 근로자수·기업 규모별 검색<br>[`korean-venture-check`](https://www.npmjs.com/package/korean-venture-check) — 벤처기업 정보조회<br>[`korean-ecommerce-registration`](https://www.npmjs.com/package/korean-ecommerce-registration) — 통신판매업 신고 조회 | B2B 영업 리드 패키지 API · 기업 종합 분석 패키지 API · 상권·지역 분석 패키지 API |
 | 라이선스 정보 | - | 라이선스 정보 조회 |
@@ -211,7 +388,7 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 금융 | [`korean-crypto-market`](https://www.npmjs.com/package/korean-crypto-market) — 암호화폐 통합 시세·김치프리미엄<br>[`korean-exchange-rate`](https://www.npmjs.com/package/korean-exchange-rate) — 환율 조회(월평균·연평균·일별) | - |
 | 사회보험 | [`korean-employment-cert`](https://www.npmjs.com/package/korean-employment-cert) — 재직·보험료 확인 조회<br>[`korean-pension-history`](https://www.npmjs.com/package/korean-pension-history) — 국민연금 가입내역 조회, 국민연금 경력 이력 조회, 국민연금 연금산정용 가입내역 확인서 조회, 국민연금 일시금 지급내역 조회, 국민연금 개인회생 신청용 확인서 조회, 국민연금 연금소득 원천징수영수증 조회, 국민연금 수급증명서 재 조회<br>[`korean-pension-cert`](https://www.npmjs.com/package/korean-pension-cert) — 국민연금 소득공제용 납부확인서 조회, 국민연금 가입자 가입증명 조회, 국민연금 가입자증명서 조회, 국민연금보험료 납부확인서 조회, 국민연금보험료 미납증명 조회, 국민연금 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 국가 건강검진 결과 조회, 사업장 4대 사회보험료 조회, 건강·연금보험료 납부 현황 조회, 건강보험 통합조회· 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 국민연금 증명서 통합 조회, 개인회생 국민연금 증빙 통합 조회 | - |
 | 국세 | [`korean-personal-tax-records`](https://www.npmjs.com/package/korean-personal-tax-records) — 금융소득(이자·배당) 조회, 소득자료 확인 조회, 국세 신고내역 조회, 지급명세서 제출내역 조회, 근로소득지급명세서 조회, 국세 신고서 원본 PDF 조회, 소득 통합 조회, 국세 신고·납부 통합 조회<br>[`korean-cash-receipt`](https://www.npmjs.com/package/korean-cash-receipt) — 현금영수증 소득공제 내역 조회, 현금영수증 조회, 현금영수증 취소 조회, 현금영수증 정정 조회, 현금영수증 발급내역 조회<br>[`korean-income-cert`](https://www.npmjs.com/package/korean-income-cert) — 일용·간이·용역 소득내역 조회<br>[`korean-tax-cert`](https://www.npmjs.com/package/korean-tax-cert) — 국세 납부·환급·체납 조회<br>[`korean-business-sales-purchase`](https://www.npmjs.com/package/korean-business-sales-purchase) — 가맹점 매출내역 누계 조회, 사업자 매입내역 누계 조회, 소비자 사용내역 누계 조회, 사업자 매출 조회, 사업자 매입 조회, 사업자 증빙서류 통합 조회<br>[`korean-tax-clearance-cert`](https://www.npmjs.com/package/korean-tax-clearance-cert) — 소득금액증명 조회, 부가가치세 과세표준증명 조회, 표준재무제표증명 조회, 납부내역증명(납세사실증명) 조회, 납세증명서 조회, 폐업사실증명 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 연금보험료등 소득세액 공제확인서 조회<br>[`korean-biz-registration-cert`](https://www.npmjs.com/package/korean-biz-registration-cert) — 사업자등록증명 조회<br>[`korean-etax-invoice`](https://www.npmjs.com/package/korean-etax-invoice) — 전자세금계산서 매출내역 조회, 전자세금계산서 매입내역 조회, 전자세금계산서 매출 합계표 조회, 전자세금계산서 매입 합계표 조회, 전자세금계산서 매입·매출 통계 조회, 전자세금계산서 조회, 수정세금계산서 조회, 전자세금계산서 전송 상태 조회<br>[`korean-tax-invoice-partners`](https://www.npmjs.com/package/korean-tax-invoice-partners) — 전자세금계산서 거래처 목록 조회, 전자세금계산서 내품목 목록 조회 | 소득 증빙서류 통합 조회 · 개인 국세 통합 조회 · 사업자 국세 통합 조회 |
-| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-family-certificates`](https://www.npmjs.com/package/korean-family-certificates) — 기본증명서 상세 조회, 가족관계증명서 상세 조회, 혼인관계증명서 상세 조회, 입양관계증명서 조회, 입양관계증명서 상세 조회, 친양자입양관계증명서 조회, 친양자입양관계증명서 상세 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | - |
+| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | 기본증명서 상세 조회 · 가족관계증명서 상세 조회 · 혼인관계증명서 상세 조회 · 입양관계증명서 조회 · 입양관계증명서 상세 조회 · 친양자입양관계증명서 조회 · 친양자입양관계증명서 상세 조회 |
 | 운전면허·범칙금 | [`korean-driver-license-check`](https://www.npmjs.com/package/korean-driver-license-check) — 운전면허 조회, 기납 과태료·범칙금 조회, 7년 무사고 조회, 운전·차량 행정 통합 조회 | 운전면허 보유·상태 조회 · 운전면허 정지기간 조회 · 운전면허 결격기간 조회 · 국제운전면허 발급 조회 · 교통 미납과태료 조회 · 교통 기납과태료 조회 · 교통 미납범칙금 조회 · 교통 기납범칙금 조회 · 교통법규 위반 사실확인 요청 조회 · 교통사고 사실확인원 대상 조회 · 교통민원 통합 조회 |
 | 지방세 | [`korean-life-records`](https://www.npmjs.com/package/korean-life-records) — 지방세 납부·환급 조회 | - |
 | 주택금융 | [`korean-housing-finance`](https://www.npmjs.com/package/korean-housing-finance) — 주택담보대출 조회, 주택자금대출 보증료 미환급금 조회, 주택연금 보증잔액 조회, 주택금융 대출진행단계 조회, 모기지론 신청결과 조회, 주택금융 통합 조회 | - |
@@ -260,38 +437,54 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 </details>
 
-## 자주 묻는 질문
+## 자주 묻는 질문 / FAQ
 
 **어떻게 동작하나요?**
 
 회사 페이지 주소나 공고 주소를 보내면 공개된 회사 정보와 채용공고 내용을 돌려줍니다.
 
+**How does it work?**
+
+Send a company page URL or a job posting URL and it returns the public company information and job posting content.
+
 **공식 제휴인가요?**
 
 아니요. 이 라이브러리는 링크드인과 제휴 관계가 없으며, 에이픽 API를 호출하는 비공식 클라이언트입니다.
+
+**Is it an official partner?**
+
+No. This library has no affiliation with LinkedIn and is an unofficial client that calls the Apick API.
 
 **오류 응답은 요금이 차감되나요?**
 
 아니요. 오류 응답은 요금이 차감되지 않고, 정상 처리된 요청에만 포인트가 차감됩니다.
 
+**Are error responses charged?**
+
+No. Error responses are not charged; points are deducted only for successfully processed requests.
+
 **먼저 요금 없이 연동을 확인할 수 있나요?**
 
 `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 요청·응답 형식을 확인할 수 있습니다.
 
-## 함께 쓰는 라이브러리
+**Can I check the integration first without being charged?**
 
-| 패키지 | npm | GitHub |
+With the `{ test: true }` option, you can check the request and response format using a fixed response that is not charged.
+
+## 함께 쓰는 라이브러리 / Related packages
+
+| 패키지 Package | npm | GitHub |
 | --- | --- | --- |
 | korean-business-search-pro | [npm](https://www.npmjs.com/package/korean-business-search-pro) | [GitHub](https://github.com/lead788/korean-business-search-pro) |
 
-## 링크
+## 링크 / Links
 
-- [개발가이드](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
-- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
-- 통합 SDK(모든 상품): [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
-- AI 도구(MCP, 모든 상품): [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
-- 기능별 패키지 전체 모음: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
+- [개발가이드 Developer guide](https://apick.app/dev_guide/linkedin_company?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
+- [에이픽 APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-linkedin-company)
+- 통합 SDK(모든 상품) / Unified SDK: [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
+- AI 도구(MCP, 모든 상품) / MCP tools: [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
+- 기능별 패키지 전체 모음 / All feature packages: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
 
-## 라이선스
+## 라이선스 / License
 
 MIT
